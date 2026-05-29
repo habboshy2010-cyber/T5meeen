@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي التخمين - مصطفى محمد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="screen-main" class="screen active">
+            <div class="logo-area">
+                <i class="fa-solid fa-crown main-logo-icon"></i>
+            </div>
+            <h1>تحدي التخمين</h1>
+            <p class="branding-text">لعبة المشاهير. تخمين الشيء الظاهر لك : من صنع مصطفى محمد</p>
+            <button class="btn" onclick="nextScreen('screen-categories')">ابدأ اللعبة</button>
+        </div>
+
+        <div id="screen-categories" class="screen">
+            <h1>اختر التصنيف</h1>
+            <p>حدد نوع الكلمات والأسماء التي تريد التحدي بها</p>
+            
+            <div class="categories-grid">
+                <div class="category-card" onclick="selectCategory('football')">
+                    <i class="fa-solid fa-ranking-star football-icon"></i>
+                    <div class="category-info">
+                        <h3>نجوم كرة القدم</h3>
+                        <p>أساطير، لاعبين حاليين، ومشاهير الكرة</p>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="selectCategory('games')">
+                    <i class="fa-solid fa-gamepad games-icon"></i>
+                    <div class="category-info">
+                        <h3>عالم الألعاب</h3>
+                        <p>ألعاب فيديو شعبية، كلاسيكية وقوية</p>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="selectCategory('random')">
+                    <i class="fa-solid fa-shuffle random-icon"></i>
+                    <div class="category-info">
+                        <h3>أشياء عشوائية</h3>
+                        <p>أطعمة، دول، اختراعات، وعجائب منوعة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-difficulty" class="screen">
+            <h1>مستوى التحدي</h1>
+            <p>اختر مستوى الصعوبة لتحديد عمق الكلمات</p>
+            
+            <div class="difficulty-stack">
+                <button class="diff-btn easy" onclick="selectDifficulty('easy')">
+                    <i class="fa-solid fa-seedling"></i> سهل (مشاهير جداً)
+                </button>
+                <button class="diff-btn medium" onclick="selectDifficulty('medium')">
+                    <i class="fa-solid fa-fire"></i> متوسط (تحتاج تركيز)
+                </button>
+                <button class="diff-btn hard" onclick="selectDifficulty('hard')">
+                    <i class="fa-solid fa-skull"></i> صعب (للمحترفين فقط)
+                </button>
+            </div>
+        </div>
+
+        <div id="screen-player1" class="screen">
+            <div class="player-badge p1-badge">اللاعب الأول</div>
+            <h1>استلم الهاتف</h1>
+            <p>اضغط على القفل بالأسفل لعرض كلمتك السرية واحفظها جيداً دون أن يراها منافسك!</p>
+            
+            <div class="reveal-box" onclick="revealWord(this, 'p1-word')">
+                <div class="box-glow"></div>
+                <i class="fa-solid fa-lock lock-icon"></i>
+                <span class="click-text">انقر للكشف السري</span>
+                <span id="p1-word" class="secret-word">--</span>
+            </div>
+
+            <button class="btn btn-next" id="btn-to-p2" onclick="nextScreen('screen-player2')" disabled>مرّر الهاتف للاعب الثاني ◄</button>
+        </div>
+
+        <div id="screen-player2" class="screen">
+            <div class="player-badge p2-badge">اللاعب الثاني</div>
+            <h1>دورك الآن</h1>
+            <p>اضغط على القفل لتظهر كلمتك المختلفة تماماً، احفظها بذكاء وسرية!</p>
+            
+            <div class="reveal-box" onclick="revealWord(this, 'p2-word')">
+                <div class="box-glow"></div>
+                <i class="fa-solid fa-lock lock-icon"></i>
+                <span class="click-text">انقر للكشف السري</span>
+                <span id="p2-word" class="secret-word">--</span>
+            </div>
+
+            <button class="btn btn-next" id="btn-to-game" onclick="nextScreen('screen-gameplay')" disabled>ابدأ المواجهة الفاصلة 🔥</button>
+        </div>
+
+        <div id="screen-gameplay" class="screen">
+            <div class="battle-title">المواجهة قائمة</div>
+            <p class="game-status">اسألوا بعضكم بالتناوب لتخمين الكلمات!</p>
+
+            <div class="vs-box">
+                <div class="player-zone p1-zone">
+                    <div class="avatar-circle"><i class="fa-solid fa-user-ninja"></i></div>
+                    <h3>اللاعب 1</h3>
+                    <div class="task-tag">خمّن كلمة خصمك</div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="player-zone p2-zone">
+                    <div class="avatar-circle"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <h3>اللاعب 2</h3>
+                    <div class="task-tag">خمّن كلمة خصمك</div>
+                </div>
+            </div>
+
+            <button class="btn btn-home" onclick="resetToHome()">
+                <i class="fa-solid fa-rotate-left"></i> جولة جديدة
+            </button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
